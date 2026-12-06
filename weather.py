@@ -115,4 +115,12 @@ log_df = pd.DataFrame({
 log_file = "daily_log.csv"
 log_df.to_csv(log_file, mode="a", header=not os.path.isfile(log_file), index=False)
 print(f"Logged current temperature: {current_temp} degrees C at {current_time}")
-
+temp_c = current_temp
+temp_f = round(temp_c * 9/5 + 32, 1)
+log_df = pd.DataFrame({
+    "date": [str(today)],
+    "time": [current_time],
+    "temperature_2m": [temp_c],
+    "temp_f": [temp_f]  # ← just added
+})
+temp_f = round(temp_c * 9/5 + 32, 1)
