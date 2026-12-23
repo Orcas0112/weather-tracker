@@ -160,3 +160,6 @@ def generate_dashboard(df):
 
     fig.write_html("dashboard.html", include_plotlyjs="cdn")
     print("Dashboard saved to dashboard.html")
+dashboard_df = pd.read_csv("daily_log.csv")
+dashboard_df["datetime"] = pd.to_datetime(dashboard_df["time"])
+generate_dashboard(dashboard_df)
